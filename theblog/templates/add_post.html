@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}LampHouse - Create New Post{% endblock %}
+{% block content %}
+
+{% if user.is_authenticated %}
+    <div class="form-group">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.media }}
+        {{ form.as_p }}
+        <button class="btn btn-secondary">Post</button>
+    </form>
+    </div>
+    <script>
+        var name = "{{ user.id }}";
+        document.getElementById("user").value = name;
+    </script>
+{% else %}
+    <p>You have no permission to do this!</p>
+{% endif %}
+<br><br>
+
+{% endblock %}
